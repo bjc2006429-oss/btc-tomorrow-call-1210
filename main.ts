@@ -1,49 +1,49 @@
-// btc-tomorrow-call-1210 — a single-sentence BTC call for make.fun.
+// btc-tomorrow-call-1210: one sentence, one price, one catalyst.
 //
-// The brief asks for one exact closing price for tomorrow, one catalyst,
-// and one clear direction. The call below says BTC closes at $46,900,
-// down 1.5%. The catalyst is the Fed's January hike odds sitting near
-// 80% after the December 9 hike and core CPI speeding up to 2.9% year
-// on year. The trigger is $47,000: sellers are leaning on it, and a
-// break underneath opens $46,000. No hedge, no second scenario — the
-// number is the whole argument.
-//
-// At the time the line was written, BTC was $47,600, down 6.3% over the
-// previous 24 hours. The line itself is 149 characters, inside the
-// competition's 160-character limit. The program below checks that
-// length, makes sure the line is a single line, and writes it to
-// $MAKEFUN_OUTPUT_DIR/entry.txt (or /output/entry.txt by default).
-// It uses only the Node 22 standard library, makes no network calls,
-// and produces the same output on every run.
-import fs from "node:fs";
-import path from "node:path";
+// Tomorrow's BTC close is named outright, with the reason attached:
+// the Fed's January hike odds are holding near four in five after the
+// December 9 hike and core CPI quickening to 2.9%. The line points
+// down and names the trigger level as well: sellers are leaning on
+// forty-seven thousand, and losing it opens forty-six thousand.
+// No hedge, no second guess. The number is the argument.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { join } from "node:path";
 
 const CALL =
   "BTC closes tomorrow at $46,900: down 1.5% as the Fed's January hike odds hold near 80%, sellers pressing $47,000, and a break below it opens $46,000.";
 
-const LIMIT = 160;
+const TOP = 160;
 
-function run(): void {
-  const length = [...CALL].length;
-  if (length < 1 || length > LIMIT) {
-    throw new Error(`call is ${length} characters, outside the 1-${LIMIT} range`);
-  }
-  if (CALL.includes("\n") || CALL.includes("\r")) {
-    throw new Error("call must be one line");
-  }
-  if (!CALL.startsWith("BTC closes tomorrow at $46,900")) {
-    throw new Error("call must name the exact closing price");
-  }
-  if (!CALL.includes("January hike odds hold near 80%")) {
-    throw new Error("call must name its catalyst");
-  }
-  if (!CALL.endsWith("opens $46,000.")) {
-    throw new Error("call must end on the level a break opens");
-  }
-  const dir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, "entry.txt"), CALL, "utf8");
-  console.log(`${CALL} (${length} chars)`);
+function lengthOf(value: string): number {
+  return [...value].length;
 }
 
-run();
+function guard(value: string): void {
+  const size = lengthOf(value);
+  if (size < 1 || size > TOP) {
+    throw new Error(`call is ${size} characters; the gate is 1-${TOP}`);
+  }
+  if (value.includes("\n") || value.includes("\r")) {
+    throw new Error("the call must stay on one line");
+  }
+  if (!value.startsWith("BTC closes tomorrow at $46,900")) {
+    throw new Error("the call must state the exact closing price");
+  }
+  if (!value.includes("January hike odds hold near 80%")) {
+    throw new Error("the call must name its catalyst");
+  }
+  if (!value.endsWith("opens $46,000.")) {
+    throw new Error("the call must end on the level a break opens");
+  }
+}
+
+function main(): void {
+  guard(CALL);
+  const size = lengthOf(CALL);
+  const dir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "entry.txt"), CALL, "utf8");
+  console.log(`${CALL} (${size} chars)`);
+}
+
+main();
