@@ -1,11 +1,11 @@
-// btc-tomorrow-call-1210: one sentence, one price, one catalyst.
+// btc-tomorrow-call-1210: a single sentence carrying the whole call.
 //
-// Tomorrow's BTC close is named outright, with the reason attached:
-// the Fed's January hike odds are holding near four in five after the
-// December 9 hike and core CPI quickening to 2.9%. The line points
-// down and names the trigger level as well: sellers are leaning on
-// forty-seven thousand, and losing it opens forty-six thousand.
-// No hedge, no second guess. The number is the argument.
+// It states tomorrow's BTC close as a fact and ties it to the one
+// reason that drives it: January hike odds near four in five after
+// the December 9 hike, with core CPI quickening to 2.9%. The call
+// is down, and it marks the line in the sand: sellers pressing
+// forty-seven thousand, and a break under it opens forty-six
+// thousand. One price, one catalyst, one direction.
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -21,7 +21,7 @@ function lengthOf(value: string): number {
 function guard(value: string): void {
   const size = lengthOf(value);
   if (size < 1 || size > TOP) {
-    throw new Error(`call is ${size} characters; the gate is 1-${TOP}`);
+    throw new Error(`the call is ${size} characters long, but the gate allows 1-${TOP}`);
   }
   if (value.includes("\n") || value.includes("\r")) {
     throw new Error("the call must stay on one line");
